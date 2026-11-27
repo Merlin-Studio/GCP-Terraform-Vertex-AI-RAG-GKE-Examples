@@ -296,3 +296,5 @@ beyond the basics; an architecture whose need is not met cannot be hosted there.
 ---
 
 ← [Back to the repository](README.md) · Generate your own at [app.merlin-studio.cloud](https://app.merlin-studio.cloud)
+
+🏢 Merlin Studio can be installed in your own Google Cloud environment — [intentarcha@gmail.com](mailto:intentarcha@gmail.com?subject=Merlin%20Studio%20in%20our%20own%20Google%20Cloud).
