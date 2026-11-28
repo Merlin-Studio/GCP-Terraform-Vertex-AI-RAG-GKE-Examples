@@ -9,17 +9,21 @@
 #   NIS2 Directive: Art. 21(2)(b) Incident handling — centralized log collection for detection
 #
 # Without this, log delivery to centralized sinks fails silently.
+#
+# ARCHITECT TODO: this rule lets any identity write log entries and
+# stream BigQuery rows to any project. Before enforcing the perimeter,
+# narrow 'from' to the log sink writer identities and 'resources' to
+# the projects that hold the sinks.
 
 from:
   identity_type: ANY_IDENTITY
 to:
   operations:
   - method_selectors:
-    - google.logging.v2.LoggingServiceV2.WriteLogEntries
-    - google.logging.v2.LoggingServiceV2.CreateLogEntry
+    - LoggingServiceV2.WriteLogEntries
     service_name: logging.googleapis.com
   - method_selectors:
-    - google.cloud.bigquery.v2.TableDataService.InsertAll
+    - TableDataService.InsertAll
     service_name: bigquery.googleapis.com
   resources:
   - '*'

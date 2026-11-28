@@ -8,6 +8,7 @@ global:
   organization:
     domain: vendora.eu
     id: 0
+    customer_id: PLACEHOLDER_CUSTOMER_ID
 projects:
   defaults:
     prefix: vd

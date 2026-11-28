@@ -15,4 +15,4 @@ security page change.
 
 | Policy | Rules | Projects |
 |---|---|---|
-| `compliance-waf-policy` | 4 WAF, adaptive protection | `app-dev-0`, `app-prd-0`, `app-stg-0`, `gke-dev-0`, `gke-prd-0`, `gke-stg-0` |
+| `compliance-waf-policy` | 5 WAF, adaptive protection | `app-dev-0`, `app-prd-0`, `app-stg-0`, `gke-dev-0`, `gke-prd-0`, `gke-stg-0` |

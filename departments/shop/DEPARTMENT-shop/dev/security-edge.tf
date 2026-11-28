@@ -70,6 +70,17 @@ resource "google_compute_security_policy" "project_shop_app_dev_0_compliance_waf
     }
   }
 
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
+      }
+    }
+  }
+
   # Whatever no rule above matched. Cloud Armor requires this rule to exist
   # at the lowest priority.
   rule {

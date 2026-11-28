@@ -73,5 +73,8 @@ logging:
 data_access_logs:
   sts.googleapis.com:
     ADMIN_READ: {}
+  allServices:
+    ADMIN_READ: {}
+    DATA_WRITE: {}
 iam:
   roles/billing.creator: []

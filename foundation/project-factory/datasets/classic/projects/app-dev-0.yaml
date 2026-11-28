@@ -73,6 +73,8 @@ shared_vpc_service_config:
     - $iam_principals:iac-0/iac-app-dev-rw
     - $iam_principals:iac-0/iac-app-delivery-rw
     - $iam_principals:iac-0/iac-security-rw
+billing_budgets:
+- non-production-budget
 service_encryption_key_ids:
   compute.googleapis.com:
   - projects/vd-sec-core-0/locations/europe-west4/keyRings/kr-europe-west4/cryptoKeys/compute

@@ -27,7 +27,7 @@ Before you begin, ensure you have:
 
 | Requirement | Minimum Version | Check Command |
 |-------------|-----------------|---------------|
-| Terraform | >= 1.7 | `terraform version` |
+| Terraform | >= 1.12.2 (Fabric v60.0.0 stages need 1.11; the two stages this bundle adds need 1.12.2) | `terraform version` |
 | Google Cloud SDK | Latest | `gcloud version` |
 | Git | Any | `git --version` |
 
@@ -51,13 +51,13 @@ Your zip contains these stage directories, each mapping to a FAST deployment sta
 
 | 2 | `vpcsc/` | `fast/stages/1-vpcsc/` | Service perimeter, access levels, ingress/egress policies |
 
-| 3 | `networking/` | `fast/stages/2-networking/` | Shared VPC host project, VPC networks, subnets, firewall rules, DNS, VPNs |
+| 3 | `networking/` | `fast/stages/2-networking/` | Shared VPC host project, VPC networks, subnets, Cloud Routers and Cloud NAT; firewall rules, DNS zones and Cloud VPN only where they were configured |
 
 | 4 | `security/` | `fast/stages/2-security/` | KMS keyrings, security projects, SCC |
 
 | 5 | `project-factory/` | `fast/stages/2-project-factory/` | Workload projects (GKE, data, apps, compute, ops) and budgets |
 
-| 6 | `2-security-edge/` | `fast/stages/2-security-edge/` | Web application firewall policies from the Security page, created in every project that can host a backend service, and the one Binary Authorization policy and attestor of each application project. Run fast-links.sh in the new directory first: 0-org-setup wrote its provider file |
+| 6 | `2-security-edge/` | `fast/stages/2-security-edge/` | Web application firewall policies from the Security page, created in every project that can host a backend service. Run fast-links.sh in the new directory first: 0-org-setup wrote its provider file |
 
 | 7 | `2-networking-endpoints/` | `fast/stages/2-networking-endpoints/` | Private Service Connect endpoints and private DNS for the Model Armor regional API, in every workload network and region Model Armor serves. Needs only 2-networking; run fast-links.sh in the new directory first |
 
@@ -128,6 +128,7 @@ cd ../../..
 ```
 
 
+
 > **Important:** stage 0 creates the state buckets and the stage service accounts, and
 > writes the provider/backend files for every later stage into the `iac-outputs` bucket
 > (see `output_files.providers` in `defaults.yaml`). Fetch them with FAST's
@@ -166,10 +167,17 @@ cd ../../..
 ```
 
 
+> **The perimeter starts in dry-run mode** (`use_explicit_dry_run_spec` in
+> `perimeters/main.yaml`): it logs what it would block and blocks nothing. Review the
+> dry-run violations, then follow the ARCHITECT TODO in that file to enforce it. The
+> workload projects do not exist yet at this point: **apply `1-vpcsc` again after
+> `2-project-factory`**, so they join the perimeter.
+
+
 
 ### Stage 3: Networking (`networking/` → `fast/stages/2-networking/`)
 
-Shared VPC host project, VPC networks, subnets, firewall rules, DNS, VPNs.
+Shared VPC host project, VPC networks, subnets, Cloud Routers and Cloud NAT; firewall rules, DNS zones and Cloud VPN only where they were configured.
 
 
 **Replace the stage's dataset with the generated one.** A Fabric checkout ships
@@ -195,6 +203,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 cd ../../..
 ```
+
 
 
 
@@ -229,6 +238,7 @@ cd ../../..
 
 
 
+
 ### Stage 5: Project Factory (`project-factory/` → `fast/stages/2-project-factory/`)
 
 Workload projects (GKE, data, apps, compute, ops) and budgets.
@@ -260,9 +270,10 @@ cd ../../..
 
 
 
-### Stage 6: Security Edge (Cloud Armor, Binary Authorization) (`2-security-edge/` → `fast/stages/2-security-edge/`)
 
-Web application firewall policies from the Security page, created in every project that can host a backend service, and the one Binary Authorization policy and attestor of each application project. Run fast-links.sh in the new directory first: 0-org-setup wrote its provider file.
+### Stage 6: Security Edge (Cloud Armor) (`2-security-edge/` → `fast/stages/2-security-edge/`)
+
+Web application firewall policies from the Security page, created in every project that can host a backend service. Run fast-links.sh in the new directory first: 0-org-setup wrote its provider file.
 
 
 **Copy the stage** (a complete stage directory, not FAST data):
@@ -283,6 +294,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 cd ../../..
 ```
+
 
 
 
@@ -314,6 +326,7 @@ cd ../../..
 
 
 
+
 ---
 
 ## 5. Understanding $-Interpolation Tokens
@@ -323,7 +336,7 @@ at `terraform plan` time:
 
 | Token | Purpose | Example |
 |-------|---------|---------|
-| `$iam_principals:...` | References IAM identities from the FAST registry | `$iam_principals:group:admins@vendora.eu` |
+| `$iam_principals:...` | References IAM identities defined in `defaults.yaml` (`context.iam_principals`) or created by a stage | `$iam_principals:gcp-organization-admins`, `$iam_principals:service_accounts/iac-0/iac-pf-rw` |
 | `$project_ids:...` | References project IDs created by earlier stages | `$project_ids:sec-core-0` |
 | `$folder_ids:...` | References folder IDs from the resource hierarchy | `$folder_ids:teams/production` |
 
@@ -338,8 +351,8 @@ FAST manages Terraform state in GCS buckets created during the bootstrap stage:
 
 - Each stage stores its state in a separate GCS prefix
 - The bootstrap stage creates the state bucket and configures backend settings
-- Output files from each stage (typically in `fast/stages/<stage>/data/`) feed into
-  the next stage as input
+- Each stage writes its outputs (provider files and `tfvars`) to the `iac-outputs`
+  bucket; run `fast-links.sh` in the next stage's directory to fetch what it needs
 - **Never delete the state bucket** — it contains the source of truth for all
   deployed resources
 
@@ -381,7 +394,7 @@ gcloud access-context-manager perimeters list --policy=YOUR_ACCESS_POLICY_ID
 
 | Issue | Cause | Fix |
 |-------|-------|-----|
-| `Error: Provider configuration not present` | Missing backend/provider files from previous stage | Copy output files from the prior stage into the current stage's `data/` directory |
+| `Error: Provider configuration not present` | Missing backend/provider files from previous stage | Run `fast-links.sh gs://<iac-outputs bucket>` in the stage directory and run the commands it prints |
 | `Error: Insufficient permissions` | Service account lacks required IAM roles | Ensure the bootstrap SA has Organization Admin and Billing Admin |
 | `$project_ids:... not found` | Referencing a project from a stage that hasn't been applied yet | Deploy stages in order (0 → 1 → 2 → ...) |
 | `Error: Resource already exists` | Re-running a stage that was partially applied | Run `terraform import` for the existing resource, or remove it manually |

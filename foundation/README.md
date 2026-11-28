@@ -15,7 +15,7 @@ and [Setting Up a GCP Landing Zone for Organizations with Strict Regulatory Requ
 
 # vendora - Configuration Documentation
 
-> **Generated:** 2026-11-28T05:36:19.548942Z
+> **Generated:** 2026-11-29T04:00:09.253725Z
 > **Profile:** Standard
 > **Organization:** vendora.eu
 
@@ -36,7 +36,7 @@ This document describes the Cloud Foundation configuration for **vendora.eu**. T
 | Compliance Frameworks | ISO27001, GDPR, CIS, NIS2 |
 
 
-| Organization Policies | 11 enforced |
+| Organization Policies | 13 enforced |
 
 
 | Log Retention | 1825 days |
@@ -58,7 +58,9 @@ This cloud foundation is configured to support:
 
 
 
-> **Before deploying:** This is an example reference. Replace `<YOUR_ORG_ID>`, `<YOUR_BILLING_ACCOUNT_ID>`, the `vendora.eu` domain, and the `vendora` project prefix with your own values. See `DEPLOYMENT_GUIDE.md` for the full prerequisite checklist.
+
+> **Before deploying:** This is an example reference. Replace `<YOUR_ORG_ID>`, `<YOUR_BILLING_ACCOUNT_ID>` and the `vendora.eu` domain with your own values. The project prefix is `vd`: it is in `org-setup/.../defaults.yaml`, in every project id, in the KMS key paths of the project files and in the log sink destination. Project ids are global, so you will need your own prefix: change it on the Resource Hierarchy page and regenerate, rather than editing the files, so every reference changes together. See `DEPLOYMENT_GUIDE.md` for the full prerequisite checklist.
+
 
 ---
 
@@ -103,19 +105,21 @@ vendora.eu (<YOUR_ORG_ID>)
 
 
 
-### 1.2 Bootstrap Projects
+### 1.2 Core Projects
 
 
-| Project Name | Folder | Purpose | APIs |
-|--------------|--------|---------|------|
+The landing-zone stages create these projects; the workload projects come from the project factory.
 
-| `prj-seed-cicd` | Shared Services | Cicd | cloudbuild.googleapis.com, artifactregistry.googleapis.com |
+| Project | Created by | Purpose |
+|---------|------------|---------|
 
-| `prj-seed-logging` | Security | Logging | logging.googleapis.com |
+| `vd-iac-0` | `0-org-setup` | Automation: stage service accounts, state and output buckets |
 
-| `prj-seed-networking` | Shared Services | Networking | compute.googleapis.com, servicenetworking.googleapis.com |
+| `vd-log-0` | `0-org-setup` | Central logging: log buckets and the organization sinks |
 
-| `prj-seed-kms` | Security | Kms | cloudkms.googleapis.com |
+| `vd-sec-core-0` | `2-security` | Central Cloud KMS key rings and keys |
+
+| `vd-net-core-0` | `2-networking` | Shared VPC host for every VPC |
 
 
 
@@ -150,12 +154,30 @@ Configured environments: **Development, Staging, Production**
 ### 2.3 Service Accounts
 
 
-| Name | Project | Purpose | Roles |
-|------|---------|---------|-------|
+Each stage runs as its own service account, created by `0-org-setup` in the automation project; the read-only twin of each is what `terraform plan` in review pipelines uses.
 
-| `terraform-org-sa` | prj-seed-cicd | Terraform | roles/resourcemanager.projectCreator, roles/resourcemanager.folderAdmin |
+| Name | Project | Purpose |
+|------|---------|---------|
 
-| `cicd-deploy-sa` | prj-seed-cicd | Cicd | roles/clouddeploy.operator, roles/cloudbuild.builds.editor, roles/artifactregistry.writer |
+| `iac-org-ro` | `vd-iac-0` | IaC service account for org setup (read-only). |
+
+| `iac-org-rw` | `vd-iac-0` | IaC service account for org setup (read-write). |
+
+| `iac-vpcsc-ro` | `vd-iac-0` | IaC service account for VPC service controls (read-only). |
+
+| `iac-vpcsc-rw` | `vd-iac-0` | IaC service account for VPC service controls (read-write). |
+
+| `iac-networking-ro` | `vd-iac-0` | IaC service account for networking (read-only). |
+
+| `iac-networking-rw` | `vd-iac-0` | IaC service account for networking (read-write). |
+
+| `iac-security-ro` | `vd-iac-0` | IaC service account for security (read-only). |
+
+| `iac-security-rw` | `vd-iac-0` | IaC service account for security (read-write). |
+
+| `iac-pf-ro` | `vd-iac-0` | IaC service account for project factory (read-only). |
+
+| `iac-pf-rw` | `vd-iac-0` | IaC service account for project factory (read-write). |
 
 
 
@@ -169,15 +191,19 @@ Configured environments: **Development, Staging, Production**
 |-----------|-------|
 | Architecture Type | Shared VPC |
 
+
+| Firewall | The 4 baseline firewall rules are written as VPC firewall rules (`networking/.../vpcs/<vpc>/firewall-rules/baseline.yaml`); a rule that names no VPC applies to every VPC. The Networking page chose a hierarchical (folder) firewall policy, which this bundle does not generate: in a policy, a deny is final, so the baseline's lowest-priority deny rule would block everything beneath it, and policies cannot target network tags. Move rules into a policy by hand once their order is reviewed. |
+
+
 ### 3.2 VPC Networks
 
 
 | VPC Name | Project | Routing Mode | Purpose |
 |----------|---------|--------------|---------|
 
-| `vpc-shared-prod` | prj-network-prod | GLOBAL | Production |
+| `vpc-shared-prod` | `vd-net-core-0` | GLOBAL | Production |
 
-| `vpc-shared-dev` | prj-network-dev | GLOBAL | Non Production |
+| `vpc-shared-dev` | `vd-net-core-0` | GLOBAL | Non Production |
 
 
 
@@ -242,32 +268,36 @@ Configured environments: **Development, Staging, Production**
 ### 5.1 Organization Policies
 
 
-11 organization policies configured:
+13 organization policies, in `org-setup/.../organization/org-policies/`: the Security page's list and those derived from the IAM answers.
 
-| Constraint | Enforcement | Scope |
-|---|---|---|
+| Constraint | Scope |
+|---|---|
 
-| compute.skipDefaultNetworkCreation | enforce | organization |
+| compute.disableNestedVirtualization | organization |
 
-| compute.requireOsLogin | enforce | organization |
+| compute.disableSerialPortAccess | organization |
 
-| compute.requireShieldedVm | enforce | organization |
+| compute.requireOsLogin | organization |
 
-| compute.disableSerialPortAccess | enforce | organization |
+| compute.requireShieldedVm | organization |
 
-| compute.disableNestedVirtualization | enforce | organization |
+| compute.skipDefaultNetworkCreation | organization |
 
-| compute.vmExternalIpAccess | deny_all | organization |
+| compute.vmExternalIpAccess | organization |
 
-| storage.uniformBucketLevelAccess | enforce | organization |
+| storage.publicAccessPrevention | organization |
 
-| storage.publicAccessPrevention | enforce | organization |
+| storage.uniformBucketLevelAccess | organization |
 
-| sql.restrictPublicIp | enforce | organization |
+| sql.restrictPublicIp | organization |
 
-| iam.disableServiceAccountKeyCreation | enforce | organization |
+| iam.allowedPolicyMemberDomains | organization |
 
-| gcp.resourceLocations | allow_list | organization |
+| iam.disableServiceAccountKeyCreation | organization |
+
+| iam.disableServiceAccountKeyUpload | organization |
+
+| gcp.resourceLocations | organization |
 
 
 
@@ -296,7 +326,7 @@ Configured environments: **Development, Staging, Production**
 
 | Setting | Value |
 |---------|-------|
-| Logging Project | prj-seed-logging |
+| Logging Project | `vd-log-0` (created by `0-org-setup`) |
 
 | Aggregated Sinks | 1 configured |
 
@@ -397,13 +427,13 @@ This wizard generated **FAST factory YAML data files** — structured configurat
 
 | 2 | VPC Service Controls | `vpcsc/` | `fast/stages/1-vpcsc/` | Service perimeter, access levels, ingress/egress policies |
 
-| 3 | Networking | `networking/` | `fast/stages/2-networking/` | Shared VPC host project, VPC networks, subnets, firewall rules, DNS, VPNs |
+| 3 | Networking | `networking/` | `fast/stages/2-networking/` | Shared VPC host project, VPC networks, subnets, Cloud Routers and Cloud NAT; firewall rules, DNS zones and Cloud VPN only where they were configured |
 
 | 4 | Security | `security/` | `fast/stages/2-security/` | KMS keyrings, security projects, SCC |
 
 | 5 | Project Factory | `project-factory/` | `fast/stages/2-project-factory/` | Workload projects (GKE, data, apps, compute, ops) and budgets |
 
-| 6 | Security Edge (Cloud Armor, Binary Authorization) | `2-security-edge/` | `fast/stages/2-security-edge/` | Web application firewall policies from the Security page, created in every project that can host a backend service, and the one Binary Authorization policy and attestor of each application project. Run fast-links.sh in the new directory first: 0-org-setup wrote its provider file |
+| 6 | Security Edge (Cloud Armor) | `2-security-edge/` | `fast/stages/2-security-edge/` | Web application firewall policies from the Security page, created in every project that can host a backend service. Run fast-links.sh in the new directory first: 0-org-setup wrote its provider file |
 
 | 7 | Networking Endpoints (Private Service Connect) | `2-networking-endpoints/` | `fast/stages/2-networking-endpoints/` | Private Service Connect endpoints and private DNS for the Model Armor regional API, in every workload network and region Model Armor serves. Needs only 2-networking; run fast-links.sh in the new directory first |
 
@@ -415,7 +445,7 @@ This wizard generated **FAST factory YAML data files** — structured configurat
 
 - [Cloud Foundation Fabric](https://github.com/GoogleCloudPlatform/cloud-foundation-fabric) repository cloned
 - GCP Organization with appropriate permissions
-- Terraform >= 1.7 installed
+- Terraform >= 1.12.2 installed (Fabric v60.0.0 stages need 1.11; the two stages this bundle adds need 1.12.2)
 - A service account or user with Organization Admin privileges
 
 #### Deployment Steps
@@ -461,7 +491,7 @@ This wizard generated **FAST factory YAML data files** — structured configurat
 
    - **5. Project Factory** — `fast/stages/2-project-factory/`
 
-   - **6. Security Edge (Cloud Armor, Binary Authorization)** — `fast/stages/2-security-edge/`
+   - **6. Security Edge (Cloud Armor)** — `fast/stages/2-security-edge/`
 
    - **7. Networking Endpoints (Private Service Connect)** — `fast/stages/2-networking-endpoints/`
 

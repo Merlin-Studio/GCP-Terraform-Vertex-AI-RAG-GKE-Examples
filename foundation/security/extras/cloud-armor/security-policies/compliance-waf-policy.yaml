@@ -24,3 +24,7 @@ preconfigured_waf_rules:
   action: deny(403)
   priority: 1003
   preview: false
+- id: cve-canary
+  action: deny(403)
+  priority: 1004
+  preview: false

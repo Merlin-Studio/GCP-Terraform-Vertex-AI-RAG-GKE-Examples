@@ -7,7 +7,7 @@ iam.allowedPolicyMemberDomains:
   rules:
   - allow:
       values:
-      - is:vendora.eu
+      - is:${organization.customer_id}
 iam.disableServiceAccountKeyUpload:
   rules:
   - enforce: true

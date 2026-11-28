@@ -75,6 +75,17 @@ resource "google_compute_security_policy" "project_app_dev_0_compliance_waf_poli
     }
   }
 
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
+      }
+    }
+  }
+
   # Whatever no rule above matched. Cloud Armor requires this rule to exist
   # at the lowest priority.
   rule {
@@ -144,6 +155,17 @@ resource "google_compute_security_policy" "project_app_prd_0_compliance_waf_poli
     match {
       expr {
         expression = "evaluatePreconfiguredWaf('rce-v33-stable')"
+      }
+    }
+  }
+
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
       }
     }
   }
@@ -221,6 +243,17 @@ resource "google_compute_security_policy" "project_app_stg_0_compliance_waf_poli
     }
   }
 
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
+      }
+    }
+  }
+
   # Whatever no rule above matched. Cloud Armor requires this rule to exist
   # at the lowest priority.
   rule {
@@ -290,6 +323,17 @@ resource "google_compute_security_policy" "project_gke_dev_0_compliance_waf_poli
     match {
       expr {
         expression = "evaluatePreconfiguredWaf('rce-v33-stable')"
+      }
+    }
+  }
+
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
       }
     }
   }
@@ -367,6 +411,17 @@ resource "google_compute_security_policy" "project_gke_prd_0_compliance_waf_poli
     }
   }
 
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
+      }
+    }
+  }
+
   # Whatever no rule above matched. Cloud Armor requires this rule to exist
   # at the lowest priority.
   rule {
@@ -436,6 +491,17 @@ resource "google_compute_security_policy" "project_gke_stg_0_compliance_waf_poli
     match {
       expr {
         expression = "evaluatePreconfiguredWaf('rce-v33-stable')"
+      }
+    }
+  }
+
+  rule {
+    action      = "deny(403)"
+    priority    = 1004
+    description = "cve-canary"
+    match {
+      expr {
+        expression = "evaluatePreconfiguredExpr('cve-canary')"
       }
     }
   }

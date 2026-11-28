@@ -75,6 +75,8 @@ shared_vpc_service_config:
     europe-west4/sb-dev-europe-west4:
     - $iam_principals:iac-0/iac-dp-dev-rw
     - $iam_principals:iac-0/iac-app-dev-rw
+billing_budgets:
+- non-production-budget
 service_encryption_key_ids:
   bigquery.googleapis.com:
   - projects/vd-sec-core-0/locations/europe-west4/keyRings/kr-europe-west4/cryptoKeys/bigquery

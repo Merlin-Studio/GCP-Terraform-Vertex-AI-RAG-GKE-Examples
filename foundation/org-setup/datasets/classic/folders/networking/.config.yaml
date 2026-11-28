@@ -14,9 +14,10 @@ iam_by_principals:
   - roles/resourcemanager.tagViewer
   - roles/viewer
   $iam_principals:service_accounts/iac-0/iac-pf-rw:
-  - roles/compute.networkUser
+  - $custom_roles:service_project_network_admin
   $iam_principals:service_accounts/iac-0/iac-pf-ro:
   - roles/compute.viewer
+  - $custom_roles:project_iam_viewer
 iam_bindings:
   project_factory:
     role: roles/resourcemanager.projectIamAdmin
