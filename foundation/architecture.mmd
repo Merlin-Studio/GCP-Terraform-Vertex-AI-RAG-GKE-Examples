@@ -21,7 +21,7 @@
 %% ============================================================================
 %% GCP LANDING ZONE ARCHITECTURE
 %% Organization: Vendora
-%% Generated: 2026-09-20T15:26:44.694247Z
+%% Generated: 2026-11-28T05:36:19.548942Z
 %% Profile: STANDARD
 %% ============================================================================
 
@@ -587,7 +587,6 @@ graph TB
         direction TB
         AL_corp_network["corp-network"]
         AL_fast_automation["fast-automation"]
-        AL_admin_identity["admin-identity"]
     end
 
     subgraph PERIM_main["🔒 Main Perimeter (dry-run mode)"]
@@ -600,7 +599,6 @@ graph TB
 
     %% Connections
     VPCSC_INTERNET -.->|"❌ blocked"| RESTRICTED
-    AL_admin_identity -->|"✅ ingress"| WORKLOADS
     AL_fast_automation -->|"✅ ingress"| WORKLOADS
     RESTRICTED -->|"📤 egress: artifactregistry"| VPCSC_INTERNET
     RESTRICTED -->|"📤 egress: logging"| VPCSC_INTERNET

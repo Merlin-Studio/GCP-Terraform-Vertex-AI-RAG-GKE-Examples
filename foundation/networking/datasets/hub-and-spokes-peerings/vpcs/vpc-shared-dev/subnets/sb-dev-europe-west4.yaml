@@ -6,8 +6,10 @@ ip_cidr_range: 10.1.0.0/20
 description: general
 enable_private_access: true
 secondary_ip_ranges:
-  pods: 10.12.0.0/14
-  services: 10.0.48.0/20
+  pods:
+    ip_cidr_range: 10.12.0.0/14
+  services:
+    ip_cidr_range: 10.0.48.0/20
 flow_logs_config:
   aggregation_interval: INTERVAL_5_MIN
   flow_sampling: 0.5

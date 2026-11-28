@@ -74,7 +74,6 @@ data_access_logs:
     DATA_WRITE: {}
 buckets:
   iac-org-state:
-    description: Terraform state for the org-level automation.
     versioning: true
     iam:
       roles/storage.admin:
@@ -82,7 +81,6 @@ buckets:
       roles/storage.objectViewer:
       - $iam_principals:service_accounts/iac-0/iac-org-ro
   iac-stage-state:
-    description: Terraform state for stage automation.
     versioning: true
     managed_folders:
       1-vpcsc:
@@ -206,7 +204,6 @@ buckets:
           roles/storage.objectViewer:
           - $iam_principals:service_accounts/iac-0/iac-ar-ro
   iac-outputs:
-    description: Interpolation outputs shared between stages.
     versioning: true
     iam:
       roles/storage.admin:

@@ -10,7 +10,7 @@ global:
     id: 0
 projects:
   defaults:
-    prefix: vendora
+    prefix: vd
     locations:
       bigquery: $locations:primary
       logging: $locations:primary

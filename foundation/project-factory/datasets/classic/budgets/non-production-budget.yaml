@@ -7,3 +7,4 @@ amount:
 threshold_rules:
 - percent: 0.8
 - percent: 1.0
+filter: {}

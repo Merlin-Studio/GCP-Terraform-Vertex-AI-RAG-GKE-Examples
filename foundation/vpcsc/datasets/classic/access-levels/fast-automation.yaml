@@ -18,5 +18,3 @@ conditions:
   - $iam_principals:service_accounts/iac-0/iac-networking-rw
   - $iam_principals:service_accounts/iac-0/iac-security-rw
   - $iam_principals:service_accounts/iac-0/iac-pf-rw
-  - $iam_principals:service_accounts/iac-0/terraform-org-sa
-  - $iam_principals:service_accounts/iac-0/cicd-deploy-sa

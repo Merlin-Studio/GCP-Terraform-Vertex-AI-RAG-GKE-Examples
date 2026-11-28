@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   validate:
-    name: every root, against Fabric v58.0.0
+    name: every root, against Fabric v60.0.0
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

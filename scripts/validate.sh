@@ -13,7 +13,7 @@
 # leaves the repository untouched. CI runs this same script.
 set -uo pipefail
 
-FABRIC_REF="${FABRIC_REF:-v58.0.0}"
+FABRIC_REF="${FABRIC_REF:-v60.0.0}"
 filter="${1:-}"
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 work="${VALIDATE_WORKDIR:-$repo/.validate}"

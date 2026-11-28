@@ -12,7 +12,7 @@
 # and consider removing this rule.
 #
 # ARCHITECT TODO:
-# - [ ] Narrow identities to the compute service agents of: vendora-gke-dev-0, vendora-gke-stg-0, vendora-gke-prd-0
+# - [ ] Narrow identities to the compute service agents of: vd-gke-dev-0, vd-gke-stg-0, vd-gke-prd-0
 
 from:
   identity_type: ANY_SERVICE_ACCOUNT

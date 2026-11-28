@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generated_by": "merlin",
-  "generated_at": "2026-09-20T15:26:56Z",
-  "fabric_version": "v58.0.0",
-  "spec_fingerprint": "70fa4b3a789da531900fc0a8451cee74288f23897772507f61e849917fa4b23f",
+  "generated_at": "2026-11-28T05:36:41Z",
+  "fabric_version": "v60.0.0",
+  "spec_fingerprint": "91e9bb08c56f9469213ff33b12a10e8a844393f9ba7d858503ff776b812a2a7c",
   "task_id": "vendora-marketplace",
   "version": 1,
   "platform": "gcp",

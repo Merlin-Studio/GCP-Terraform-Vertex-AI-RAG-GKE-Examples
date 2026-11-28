@@ -13,7 +13,7 @@ since service agents require project numbers.
 3. Set these variables:
 
 ```bash
-export KMS_PROJECT="vendora-sec-core-0"
+export KMS_PROJECT="vd-sec-core-0"
 export KEYRING_EUROPE_WEST4="kr-europe-west4"
 export LOCATION_EUROPE_WEST4="europe-west4"
 ```
@@ -22,7 +22,7 @@ export LOCATION_EUROPE_WEST4="europe-west4"
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_app_core_0=$(gcloud projects describe vendora-app-core-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_app_core_0=$(gcloud projects describe vd-app-core-0 --format="value(projectNumber)")
 
 # Artifact Registry repositories
 gcloud kms keys add-iam-policy-binding artifactregistry \
@@ -36,7 +36,7 @@ gcloud kms keys add-iam-policy-binding artifactregistry \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_app_dev_0=$(gcloud projects describe vendora-app-dev-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_app_dev_0=$(gcloud projects describe vd-app-dev-0 --format="value(projectNumber)")
 
 # Compute Engine disks, images, snapshots
 gcloud kms keys add-iam-policy-binding compute \
@@ -56,7 +56,7 @@ gcloud kms keys add-iam-policy-binding cloudrun \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_app_prd_0=$(gcloud projects describe vendora-app-prd-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_app_prd_0=$(gcloud projects describe vd-app-prd-0 --format="value(projectNumber)")
 
 # Compute Engine disks, images, snapshots
 gcloud kms keys add-iam-policy-binding compute \
@@ -76,7 +76,7 @@ gcloud kms keys add-iam-policy-binding cloudrun \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_app_stg_0=$(gcloud projects describe vendora-app-stg-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_app_stg_0=$(gcloud projects describe vd-app-stg-0 --format="value(projectNumber)")
 
 # Compute Engine disks, images, snapshots
 gcloud kms keys add-iam-policy-binding compute \
@@ -96,7 +96,7 @@ gcloud kms keys add-iam-policy-binding cloudrun \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_dp_dev_0=$(gcloud projects describe vendora-dp-dev-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_dp_dev_0=$(gcloud projects describe vd-dp-dev-0 --format="value(projectNumber)")
 
 # BigQuery datasets and tables
 gcloud kms keys add-iam-policy-binding bigquery \
@@ -140,7 +140,7 @@ gcloud kms keys add-iam-policy-binding storage \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_dp_prd_0=$(gcloud projects describe vendora-dp-prd-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_dp_prd_0=$(gcloud projects describe vd-dp-prd-0 --format="value(projectNumber)")
 
 # BigQuery datasets and tables
 gcloud kms keys add-iam-policy-binding bigquery \
@@ -184,7 +184,7 @@ gcloud kms keys add-iam-policy-binding storage \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_dp_stg_0=$(gcloud projects describe vendora-dp-stg-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_dp_stg_0=$(gcloud projects describe vd-dp-stg-0 --format="value(projectNumber)")
 
 # BigQuery datasets and tables
 gcloud kms keys add-iam-policy-binding bigquery \
@@ -228,7 +228,7 @@ gcloud kms keys add-iam-policy-binding storage \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_gke_dev_0=$(gcloud projects describe vendora-gke-dev-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_gke_dev_0=$(gcloud projects describe vd-gke-dev-0 --format="value(projectNumber)")
 
 # Compute Engine disks, images, snapshots
 gcloud kms keys add-iam-policy-binding compute \
@@ -260,7 +260,7 @@ gcloud kms keys add-iam-policy-binding logging \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_gke_prd_0=$(gcloud projects describe vendora-gke-prd-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_gke_prd_0=$(gcloud projects describe vd-gke-prd-0 --format="value(projectNumber)")
 
 # Compute Engine disks, images, snapshots
 gcloud kms keys add-iam-policy-binding compute \
@@ -292,7 +292,7 @@ gcloud kms keys add-iam-policy-binding logging \
 
 ```bash
 # Get project number:
-export PROJECT_NUMBER_gke_stg_0=$(gcloud projects describe vendora-gke-stg-0 --format="value(projectNumber)")
+export PROJECT_NUMBER_gke_stg_0=$(gcloud projects describe vd-gke-stg-0 --format="value(projectNumber)")
 
 # Compute Engine disks, images, snapshots
 gcloud kms keys add-iam-policy-binding compute \

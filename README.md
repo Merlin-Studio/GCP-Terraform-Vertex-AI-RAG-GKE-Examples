@@ -48,7 +48,7 @@ scripts/validate.sh seller-assistant-prd      # the RAG example, production
 ```
 ok    3-app-seller-assistant-prd
 
-1 passed, 0 failed  (Fabric v58.0.0, Terraform v1.14.3)
+1 passed, 0 failed  (Fabric v60.0.0, Terraform v1.14.3)
 ```
 
 That fetches the Cloud Foundation Fabric modules these stages are built on and
@@ -171,7 +171,7 @@ What you do need:
 | | |
 |---|---|
 | Tools | `terraform` >= 1.12.2, `gcloud`, `git` |
-| Fabric | a checkout of Cloud Foundation Fabric at `v58.0.0` — the stages reach its modules by relative path, from `fast/stages/` |
+| Fabric | a checkout of Cloud Foundation Fabric at `v60.0.0` — the stages reach its modules by relative path, from `fast/stages/` |
 | Your facts | the billing account and the folder numbers, in **one file per department**: [`departments/shop/deploy/shop.facts.env`](departments/shop/deploy/shop.facts.env). Anything beginning `FAKE00-` or `folders/0` is a placeholder. No `terraform.tfvars` needs editing |
 | The rest | [`applications/PLACEHOLDERS.md`](applications/PLACEHOLDERS.md) — container images, the VPN peer address, the source database's host and credentials |
 

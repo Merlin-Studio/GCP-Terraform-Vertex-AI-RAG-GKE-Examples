@@ -17,7 +17,7 @@
 # once the GKE projects exist.
 #
 # ARCHITECT TODO:
-# - [ ] Narrow identities to the GKE service agents of: vendora-gke-dev-0, vendora-gke-stg-0, vendora-gke-prd-0
+# - [ ] Narrow identities to the GKE service agents of: vd-gke-dev-0, vd-gke-stg-0, vd-gke-prd-0
 
 from:
   access_levels:

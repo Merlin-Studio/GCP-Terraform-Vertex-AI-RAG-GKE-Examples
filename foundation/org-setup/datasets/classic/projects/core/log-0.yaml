@@ -12,3 +12,9 @@ services:
 - logging.googleapis.com
 - pubsub.googleapis.com
 - storage.googleapis.com
+log_buckets:
+  audit-logs:
+    retention: 1825
+datasets:
+  org_audit_sink:
+    location: europe-west4
