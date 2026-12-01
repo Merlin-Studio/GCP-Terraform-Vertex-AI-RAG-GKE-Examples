@@ -15,7 +15,7 @@ and [Setting Up a GCP Landing Zone for Organizations with Strict Regulatory Requ
 
 # vendora - Configuration Documentation
 
-> **Generated:** 2026-11-29T04:00:09.253725Z
+> **Generated:** 2026-12-01T04:28:00.453727Z
 > **Profile:** Standard
 > **Organization:** vendora.eu
 

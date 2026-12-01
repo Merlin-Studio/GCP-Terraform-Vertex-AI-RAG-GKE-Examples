@@ -8,12 +8,12 @@ it, the region and environment. Each setting names its source — a wizard page,
 the review panel, your own answer, the landing zone, the environment, or a
 Merlin rule — so the fit to your policies can be checked, not taken on trust.
 
-- Task: `vendora-marketplace` version `1` · workload job `e44a8471-2be4-44ef-9319-8ebf73318ed3`
-- Built on landing-zone job `92b43c5a-8291-4ea1-8f7c-453f545aad83` (specification fingerprint `91e9bb08c56f9469213ff33b12a10e8a844393f9ba7d858503ff776b812a2a7c`)
+- Task: `vendora-marketplace` version `1` · workload job `d0da8981-8b3a-427d-a7c8-4833b3f8c1e2`
+- Built on landing-zone job `f2948b88-6fb0-4612-937a-ba0378a988c1` (specification fingerprint `91e9bb08c56f9469213ff33b12a10e8a844393f9ba7d858503ff776b812a2a7c`)
 - Platform: `gcp` · profile: `standard` · Fabric `v60.0.0`
 - Compliance frameworks: `iso27001`, `gdpr`, `cis`, `nis2`
 - Merlin rules: `6c3d6599e6c2` (recorded in `MERLIN_WORKLOADS.json`; CHANGES.md names any that move)
-- Generated: 2026-11-28 05:38 UTC
+- Generated: 2026-12-01 04:36 UTC
 
 ## Placement
 
